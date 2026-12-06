@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoby Petshop | Kapaklı Mama, Akvaryum ve Pet Ürünleri</title>
+  <style>
+    :root {
+      --bg: #fff9f2;
+      --surface: #ffffff;
+      --ink: #171923;
+      --muted: #5c6370;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --secondary: #0284c7;
+      --secondary-soft: #e0f2fe;
+      --amber-soft: #fef3c7;
+      --border: #f1e3d0;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --shadow: 0 16px 36px rgba(217, 119, 6, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 12% 30%, rgba(14, 165, 233, 0.13), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 78px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Strip */
+    .top-strip {
+      background: linear-gradient(90deg, #171923, #92400e 55%, #0369a1);
+      color: #fff;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
+    }
+
+    .btn-wa:hover {
+      background: linear-gradient(135deg, #15803d, #166534);
+    }
+
+    .btn-hot {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.24);
+    }
+
+    .btn-hot:hover {
+      background: linear-gradient(135deg, #d97706, #c2410c);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: #ead8c3;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-sky {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #d97706, #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+      max-width: 590px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .showcase-card {
+      background: linear-gradient(155deg, #171923 0%, #451a03 55%, #075985 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .showcase-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .showcase-card h2 {
+      font-size: 1.42rem;
+      line-height: 1.24;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .feature-list li {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #fcd34d;
+    }
+
+    .card-top {
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--primary-dark);
+    }
+
+    .badge.sky {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card .btn {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .info-stack {
+      display: grid;
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-box span {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 290px;
+      border: 0;
+      border-radius: 18px;
+    }
+
+    footer {
+      background: #171923;
+      color: #e2e8f0;
+      padding: 24px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      body {
+        padding-bottom: 0;
+      }
+      .nav-links {
+        display: flex;
+      }
+      .hero-box {
+        grid-template-columns: 1.22fr 0.78fr;
+        padding: 36px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .contact-card {
+        grid-template-columns: 1fr 1.12fr;
+        padding: 30px;
+      }
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    Cumhuriyet • Canbazlar Cd. No:17 B, Kapaklı • Her Gün 09:00 – 20:00 Açık
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">HP</span>
+        <span>Hoby Petshop</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#urunler">Ürün Grupları</a>
+        <a href="#oneriler">Hızlı Akışlar</a>
+        <a href="#iletisim">Konum &amp; İletişim</a>
+      </nav>
+      <a href="#" class="btn btn-wa" data-wa="Merhaba Hoby Petshop, ürün ve stok bilgisi almak istiyorum.">
+        WhatsApp Bilgi
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <div class="pill-row">
+              <span class="pill pill-amber">Kapaklı / Tekirdağ</span>
+              <span class="pill pill-sky">4.6 ★ Müşteri Memnuniyeti</span>
+            </div>
+            <h1>Hobi ve Evcil Dost Dünyasında <span>Renkli ve Pratik</span> Vitrin.</h1>
+            <p>
+              Kedi ve köpek mamalarından akvaryum ve balık ürünlerine, kafes ve kuş yemlerinden
+              oyuncak ve aksesuarlara kadar aradığını hızlıca bul; tek tıkla WhatsApp'tan sor.
+            </p>
+            <div class="hero-actions">
+              <a href="#" class="btn btn-wa" data-wa="Merhaba Hoby Petshop, aradığım ürün için fiyat ve stok sorabilir miyim?">
+                WhatsApp'tan Hızlı Sor
+              </a>
+              <a href="#urunler" class="btn btn-outline">
+                Kategorileri Gör
+              </a>
+            </div>
+            <div class="stats-grid">
+              <div class="stat">
+                <strong>09:00 – 20:00</strong>
+                <span>Haftanın her günü açık</span>
+              </div>
+              <div class="stat">
+                <strong>İlgili Destek</strong>
+                <span>Bütçeye uygun seçimler</span>
+              </div>
+              <div class="stat">
+                <strong>Tek Tıkla Hattı</strong>
+                <span>Hızlı WhatsApp dönüşü</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="showcase-card">
+            <span class="showcase-tag">CUMHURİYET • CANBAZLAR CD.</span>
+            <h2>Aradığın mama, yem veya akvaryum ürününü anında sor.</h2>
+            <ul class="feature-list">
+              <li>🐾 Kedi &amp; köpek kuru/yaş mama, kum ve ödül çeşitleri</li>
+              <li>🐠 Akvaryum balıkları, süs/ekipman ve kuş yemleri</li>
+              <li>🪺 Kafesler, tasmalar, kaplar ve eğlenceli oyuncaklar</li>
+            </ul>
+            <button type="button" class="btn btn-hot" data-wa="Merhaba Hoby Petshop, bugünkü stok ve çeşitler hakkında bilgi alabilir miyim?">
+              Stok &amp; Çeşit Sor
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="urunler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Temel Ürün Grupları</h2>
+          <p>İhtiyacın olan bölümü seç ve doğrudan WhatsApp hattımıza mesaj gönder.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge">Mama &amp; Kum</span>
+              </div>
+              <h3>Kedi &amp; Köpek Ürünleri</h3>
+              <p>Kuru ve yaş mamalar, kedi kumları, ödül atıştırmalıkları ve günlük bakım ürünleri.</p>
+            </div>
+            <div class="card-foot">
+              <span class="tag-label">Çeşit Sorunuz</span>
+              <button type="button" class="btn btn-hot" data-wa="Merhaba Hoby Petshop, kedi ve köpek mama/kum çeşitleri hakkında bilgi alabilir miyim?">
+                Bilgi Al
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge sky">Akvaryum &amp; Kafes</span>
+              </div>
+              <h3>Akvaryum &amp; Kuş Yemleri</h3>
+              <p>Akvaryum ekipmanları, balık ve kuş yemleri, kafes aksesuarları ve bakım ürünleri.</p>
+            </div>
+            <div class="card-foot">
+              <span class="tag-label">Stok Sorunuz</span>
+              <button type="button" class="btn btn-hot" data-wa="Merhaba Hoby Petshop, akvaryum malzemeleri ve kuş/balık yemleri için bilgi alabilir miyim?">
+                Bilgi Al
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge">Aksesuar &amp; Oyun</span>
+              </div>
+              <h3>Oyuncak &amp; Tasma Çeşitleri</h3>
+              <p>Dayanıklı oyuncaklar, tasmalar, mama/su kapları ve günlük kullanım aksesuarları.</p>
+            </div>
+            <div class="card-foot">
+              <span class="tag-label">Detay Sorunuz</span>
+              <button type="button" class="btn btn-hot" data-wa="Merhaba Hoby Petshop, oyuncak ve tasma/aksesuar çeşitleri hakkında bilgi alabilir miyim?">
+                Bilgi Al
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="oneriler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Hızlı İhtiyaç Kartları</h2>
+          <p>En sık sorulan ihtiyaçlar için hazır mesajla saniyeler içinde ulaş.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge sky">Hızlı Kontrol</span>
+              </div>
+              <h3>Mama &amp; Yem Stok Sor</h3>
+              <p>Evdeki mama, kum veya yem bitmeden stok durumunu ve çeşitleri hızlıca sor.</p>
+            </div>
+            <div class="card-foot">
+              <span class="tag-label">WhatsApp Hattı</span>
+              <button type="button" class="btn btn-wa" data-wa="Merhaba Hoby Petshop, mama, kum ve yem stok durumu hakkında bilgi alabilir miyim?">
+                WhatsApp'tan Sor
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge">Danışma</span>
+              </div>
+              <h3>Bütçe &amp; İhtiyaca Göre Seçim</h3>
+              <p>Dostunun ihtiyacına ve bütçene uygun mama, yem veya aksesuar seçeneklerini sor.</p>
+            </div>
+            <div class="card-foot">
+              <span class="tag-label">Bilgi Al</span>
+              <button type="button" class="btn btn-wa" data-wa="Merhaba Hoby Petshop, evcil hayvanım için bütçeme uygun ürün seçeneklerini sorabilir miyim?">
+                WhatsApp'tan Sor
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge sky">Mağaza</span>
+              </div>
+              <h3>Canbazlar Caddesi'nde Uğra</h3>
+              <p>Cumhuriyet Mahallesi Canbazlar Caddesi'ndeki mağazamızı ziyaret edip ürünleri incele.</p>
+            </div>
+            <div class="card-foot">
+              <span class="tag-label">09:00 – 20:00</span>
+              <a href="#iletisim" class="btn btn-outline">
+                Haritayı Gör
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <h2>Adres ve İletişim</h2>
+          <p>Kapaklı'daki mağazamıza kolayca ulaşın veya doğrudan mesaj gönderin.</p>
+        </div>
+        <div class="contact-card">
+          <div>
+            <h3>Hoby Petshop</h3>
+            <div class="info-stack">
+              <div class="info-box">
+                <strong>Adres</strong>
+                <span>Cumhuriyet, Canbazlar Cd. no 17 B, 59510 Kapaklı/Tekirdağ</span>
+              </div>
+              <div class="info-box">
+                <strong>Çalışma Saatleri</strong>
+                <span>Pazartesi – Pazar: 09:00 – 20:00</span>
+              </div>
+              <div class="info-box">
+                <strong>Telefon / WhatsApp</strong>
+                <span>+90 534 731 31 16</span>
+              </div>
+            </div>
+            <a href="#" class="btn btn-wa" data-wa="Merhaba Hoby Petshop, adres ve ürün bilgisi almak istiyorum.">
+              WhatsApp'tan Mesaj Gönder
+            </a>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Hoby Petshop Kapaklı Harita"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=27.955%2C41.320%2C27.988%2C41.342&layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>Hoby Petshop • Kapaklı / Tekirdağ</strong>
+      <span>© 2026 Hoby Petshop. Tanıtım ve iletişim sayfası.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+905347313116" class="btn btn-outline">Hemen Ara</a>
+    <a href="#" class="btn btn-wa" data-wa="Merhaba Hoby Petshop, ürün ve bilgi almak istiyorum.">WhatsApp</a>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "905347313116";
+
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const text = el.getAttribute("data-wa") || "Merhaba, bilgi almak istiyorum.";
+        const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>
